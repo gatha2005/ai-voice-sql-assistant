@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Voice-Based SQL Database Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎙️ AI Voice-Based SQL Database Assistant</h1>
+        <p class="subtitle">Ask your database a question — out loud.</p>
+    </header>
+
+    <div class="mic-section">
+        <button id="micBtn" class="mic-btn">
+            <span id="micIcon">🎤</span>
+        </button>
+        <p id="micStatus">Tap the mic and speak, or type below</p>
+
+        <div class="text-input-row">
+            <input type="text" id="textInput" placeholder='e.g. "Show all employees earning more than 50000"'>
+            <button id="sendBtn">Ask</button>
+        </div>
+    </div>
+
+    <div id="loading" class="loading hidden">Processing your question…</div>
+
+    <div id="resultSection" class="result-section hidden">
+        <h3>Generated SQL</h3>
+        <pre id="sqlOutput" class="sql-box"></pre>
+
+        <h3>Answer</h3>
+        <p id="spokenAnswer" class="spoken-answer"></p>
+        <button id="speakBtn" class="speak-btn">🔊 Speak Answer</button>
+
+        <div id="tableWrapper" class="table-wrapper"></div>
+    </div>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <footer>
+        <p>Built with Flask · MySQL · Web Speech API · Gemini (optional) — 100% free stack</p>
+    </footer>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

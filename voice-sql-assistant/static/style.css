@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #0B0E14;
+    --surface: #12161F;
+    --surface-raised: #171C27;
+    --border: #232938;
+    --text-primary: #E7EAF0;
+    --text-muted: #7C8494;
+    --accent: #5EEAD4;       /* signal teal — the "listening" color */
+    --accent-dim: #2E6F68;
+    --accent-amber: #F5A623; /* SQL keyword / highlight color */
+    --danger: #F2545B;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(94, 234, 212, 0.06), transparent 40%),
+        radial-gradient(circle at 85% 100%, rgba(245, 166, 35, 0.05), transparent 40%);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+}
+
+header { text-align: center; margin-bottom: 40px; }
+
+header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.85rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ---------- Mic section ---------- */
+
+.mic-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.mic-btn {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    cursor: pointer;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0);
+}
+
+.mic-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-dim);
+}
+
+.mic-btn.listening {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 8px rgba(94, 234, 212, 0.08), 0 0 0 16px rgba(94, 234, 212, 0.04);
+    animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.35), 0 0 0 0 rgba(94, 234, 212, 0.15); }
+    70%  { box-shadow: 0 0 0 14px rgba(94, 234, 212, 0), 0 0 0 26px rgba(94, 234, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0), 0 0 0 0 rgba(94, 234, 212, 0); }
+}
+
+#micStatus {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 1.2em;
+}
+
+.text-input-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 8px;
+}
+
+#textInput {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.88rem;
+}
+
+#textInput:focus {
+    outline: none;
+    border-color: var(--accent-dim);
+}
+
+#sendBtn, .speak-btn {
+    background: var(--accent);
+    color: #06201C;
+    border: none;
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+#sendBtn:hover, .speak-btn:hover { filter: brightness(1.08); }
+
+/* ---------- Loading ---------- */
+
+.loading {
+    text-align: center;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+/* ---------- Result section ---------- */
+
+.result-section h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 24px 0 8px;
+}
+
+/* SQL displayed like a terminal window, with macOS-style traffic-light chrome */
+.sql-box {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 16px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-amber);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.sql-box::before {
+    content: "";
+    position: absolute;
+    top: 10px; left: 14px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 18px 0 0 #F5A623, 36px 0 0 var(--accent);
+}
+
+.spoken-answer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.speak-btn { margin-bottom: 20px; }
+
+.table-wrapper { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+}
+
+tr:hover td { background: rgba(94, 234, 212, 0.04); }
+
+/* ---------- Error ---------- */
+
+.error-box {
+    background: rgba(242, 84, 91, 0.08);
+    border: 1px solid rgba(242, 84, 91, 0.35);
+    color: #FF9DA2;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    margin-top: 16px;
+}
+
+.hidden { display: none !important; }
+
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-top: 48px;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+@media (max-width: 480px) {
+    .text-input-row { flex-direction: column; }
+}
